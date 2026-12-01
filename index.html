@@ -1,87 +1,593 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10112a">
-<title>JESUSTYSON | Accounts & Income Tax Learning</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JESUSTYSON - Easy Question Explainer</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-:root{--bg:#0c1020;--panel:#151b31;--panel2:#1b2340;--ink:#f6f7ff;--muted:#a9b2cc;--line:#ffffff1c;--cyan:#58e0e8;--purple:#b399ff;--lime:#b8f36b;--pink:#ff8ec3;--gold:#ffd36f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 2%,#352863 0,transparent 33%),radial-gradient(ellipse at 93% 13%,#0e5664 0,transparent 28%),var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.topbar{max-width:1200px;margin:auto;padding:20px 5%;display:flex;align-items:center;justify-content:space-between}.brand{font:800 20px Manrope,sans-serif;letter-spacing:-.6px}.brand b{color:var(--cyan)}.top-actions{display:flex;gap:10px;align-items:center}.pill,.btn,.lang button{border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:#ffffff0a;color:var(--ink);font-weight:700}.pill:hover,.btn:hover,.lang button:hover{background:#ffffff18;transform:translateY(-1px)}.lang{display:flex;padding:4px;border:1px solid var(--line);background:#ffffff08;border-radius:999px}.lang button{border:0;padding:8px 12px;font-size:13px}.lang button.active{background:var(--lime);color:#1b2510}.wrap{max-width:1120px;width:90%;margin:auto}.view{display:none}.view.active{display:block}.hero{text-align:center;padding:55px 0 40px}.eyebrow{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:800}.hero h1{font:800 clamp(36px,7vw,68px)/1.04 Manrope,sans-serif;letter-spacing:-2.5px;margin:16px auto;max-width:850px}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));color:transparent;background-clip:text}.hero p,.subline{color:var(--muted);font-size:17px;line-height:1.7;max-width:690px;margin:0 auto}.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:12px 0 34px}.choice{position:relative;text-align:left;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:30px;background:linear-gradient(140deg,#202847e8,#161c30e8);min-height:250px;transition:.25s;box-shadow:0 20px 70px #0002}.choice:hover{transform:translateY(-5px);border-color:#ffffff55}.choice:after{content:'';position:absolute;width:210px;height:210px;right:-60px;top:-70px;border-radius:50%;background:var(--glow);filter:blur(3px);opacity:.18}.choice .icon{font-size:40px}.choice h2{font:800 28px Manrope;margin:16px 0 8px}.choice p{color:var(--muted);line-height:1.65;max-width:400px}.choice .go{display:inline-block;margin-top:14px;font-weight:800;color:var(--glow)}.choice.acc{--glow:var(--cyan)}.choice.tax{--glow:var(--gold)}.feature-strip{border:1px solid var(--line);border-radius:20px;background:#ffffff08;padding:19px 22px;display:flex;justify-content:space-around;gap:14px;flex-wrap:wrap;color:#d7dcef;font-size:14px}.page-head{padding:32px 0 24px;display:flex;gap:20px;align-items:center}.page-head .icon{font-size:44px}.page-head h1{font:800 clamp(28px,4vw,42px) Manrope;margin:0 0 7px}.page-head p{margin:0;color:var(--muted);line-height:1.55}.back{margin-left:auto;white-space:nowrap}.section-title{font:800 22px Manrope;margin:22px 0 15px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{border:1px solid var(--line);border-radius:20px;padding:21px;background:linear-gradient(145deg,#1a223b,#141a2c);box-shadow:0 12px 32px #0002}.card h3{font:700 17px Manrope;margin:0 0 5px}.card .hint{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;color:#c7cee1;margin:0 0 6px}.field input,.field select,.field textarea,.question-box{width:100%;border:1px solid #ffffff24;border-radius:11px;padding:11px 12px;background:#0d1324;color:var(--ink);outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.question-box:focus{border-color:var(--cyan)}input[type=number]{appearance:textfield}.calc-btn{border:0;border-radius:11px;padding:11px 14px;margin-top:13px;font-weight:800;background:linear-gradient(100deg,var(--cyan),#9ff1d0);color:#10212a}.taxbtn{background:linear-gradient(100deg,var(--gold),var(--pink));color:#2a1b16}.out{margin-top:13px;border-radius:12px;padding:13px;background:#090f1dc9;border:1px solid #ffffff12;color:#e7ebfa;font-size:14px;line-height:1.65;white-space:pre-line;min-height:42px}.out b{color:var(--lime)}.table-wrap{overflow:auto;margin-top:8px}table{width:100%;border-collapse:collapse;min-width:430px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}td input{width:100px;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#0d1324;color:white}.small-btn{border:1px solid var(--line);padding:8px 10px;border-radius:9px;background:#ffffff0b}.learn{margin:28px 0 40px;padding:28px;border-radius:24px;background:linear-gradient(135deg,#20283ee8,#231b3de8);border:1px solid var(--line)}.learn h2{font:800 25px Manrope;margin:0 0 6px}.learn-intro{color:var(--muted);margin:0 0 18px}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lesson{background:#0b1124a6;border:1px solid var(--line);border-radius:15px;padding:16px}.lesson h3{font-size:15px;margin:0 0 8px;color:var(--lime)}.lesson p{color:#d2d8e9;font-size:13px;line-height:1.6;margin:0}.tutor{margin-top:18px;padding:19px;border:1px solid #b399ff50;border-radius:17px;background:#b399ff0b}.tutor h3{margin:0 0 6px}.tutor p{margin:0 0 12px;color:var(--muted);font-size:13px}.tutor-row{display:flex;gap:10px}.tutor-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;background:#0d1324;padding:12px;color:white}.tutor-answer{white-space:pre-line;line-height:1.6;color:#e8e6ff;margin-top:12px}.notice{border-left:3px solid var(--gold);padding:11px 14px;background:#ffd36f12;color:#f7e8c2;border-radius:0 12px 12px 0;font-size:13px;line-height:1.55;margin:15px 0}.foot{text-align:center;color:#7e89a6;padding:30px 10px;font-size:13px}.link{color:var(--cyan)}.hidden{display:none!important}
-@media(max-width:850px){.tool-grid{grid-template-columns:repeat(2,1fr)}.lesson-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.choice-grid,.tool-grid,.lesson-grid{grid-template-columns:1fr}.hero{padding-top:38px}.hero h1{letter-spacing:-1.3px}.choice{min-height:210px;padding:23px}.page-head{align-items:flex-start;flex-wrap:wrap}.back{margin-left:0}.fields{gap:9px}.card{padding:17px}.topbar{padding:16px 5%}.brand{font-size:17px}.tutor-row{flex-direction:column}}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263149;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: #67d5ff;
+}
+
+.logo span {
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 15px 30px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin-bottom: 14px;
+}
+
+.hero h1 span {
+  color: #63d5ff;
+}
+
+.hero p {
+  color: #aab6ca;
+  line-height: 1.7;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.panel {
+  background: #111a2c;
+  border: 1px solid #293750;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: #dceaff;
+  font-weight: bold;
+}
+
+textarea, select {
+  width: 100%;
+  background: #080f20;
+  color: white;
+  border: 1px solid #354661;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 15px;
+  outline: none;
+}
+
+textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+textarea:focus, select:focus {
+  border-color: #60d2ff;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.main-btn {
+  width: 100%;
+  margin-top: 20px;
+  background: linear-gradient(90deg,#1689ff,#51d5ff);
+  color: #07111e;
+}
+
+.main-btn:hover {
+  opacity: .85;
+}
+
+.result {
+  display: none;
+  margin-top: 25px;
+}
+
+.result h2 {
+  margin-bottom: 18px;
+  color: #64d6ff;
+}
+
+.answer-card {
+  background: #0a1324;
+  border: 1px solid #293750;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  line-height: 1.8;
+}
+
+.answer-card h3 {
+  color: #6bd6ff;
+  margin-bottom: 12px;
+}
+
+.answer-card p {
+  white-space: pre-line;
+  color: #e0e8f5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.actions button {
+  background: #23334c;
+  color: white;
+  font-size: 13px;
+}
+
+.history {
+  margin-top: 25px;
+}
+
+.history-item {
+  background: #17243a;
+  padding: 13px;
+  margin-top: 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #d7e7ff;
+}
+
+.history-item:hover {
+  background: #263b59;
+}
+
+.status {
+  color: #9fb1ca;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #8190a8;
+}
+
+@media(max-width:600px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  header {
+    padding: 18px 5%;
+  }
+}
+
+button:disabled { cursor: wait; opacity: .65; }
+.answer-card ul { padding-left: 1.25rem; color: #e0e8f5; }
+.answer-card li { margin: .45rem 0; line-height: 1.6; }
+.speech-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin: -4px 0 18px; color: #aab6ca; font-size: 13px; }
+.speech-toolbar label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: normal; }
+.speech-toolbar input { accent-color: #51d5ff; width: 110px; }
+.error-notice { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border: 1px solid #8f4655; border-radius: 10px; background: #351d2a; color: #ffdce3; line-height: 1.5; }
+.error-notice[hidden] { display: none; }
+.error-notice button { flex: 0 0 auto; padding: 9px 12px; background: #62313e; color: white; }
+.spinner { display: inline-block; width: 15px; height: 15px; margin-right: 8px; vertical-align: -2px; border: 2px solid #07111e66; border-top-color: #07111e; border-radius: 50%; animation: spin .75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
 </style>
 </head>
+
 <body>
-<header class="topbar"><div class="brand">JESUSTYSON <b>LEARN</b></div><div class="top-actions"><div class="lang" aria-label="Language"><button id="enBtn" class="active" onclick="setLang('en')">EN</button><button id="taBtn" onclick="setLang('ta')">தமிழ்</button></div></div></header>
-<main class="wrap">
-<section id="home" class="view active">
-  <div class="hero"><div class="eyebrow">Learn • Calculate • Grow</div><h1>Make numbers <em>make sense.</em></h1><p>Explore practical accounting and Indian income tax tools, with clear learning guides in English and Tamil.</p></div>
-  <div class="choice-grid">
-    <button class="choice acc" onclick="openView('accounts')"><div class="icon">📒</div><h2>Accounts <span class="ta">கணக்கியல்</span></h2><p>From journal entries and trial balance to GST, profit, depreciation and financial ratios.</p><span class="go">Explore Accounts →</span></button>
-    <button class="choice tax" onclick="openView('tax')"><div class="icon">🧾</div><h2>Income Tax <span class="ta">வருமானவரி</span></h2><p>Estimate and compare tax under India’s old and new regimes for Tax Year 2026–27.</p><span class="go">Explore Income Tax →</span></button>
-  </div>
-  <div class="feature-strip"><span>✨ Practical calculators</span><span>🌐 English + தமிழ்</span><span>📚 Learn while you calculate</span><span>🔒 Calculations stay in your browser</span></div>
+
+<header>
+  <div class="logo">JESUSTYSON <span>AI</span></div>
+  <div>📚 Study Assistant</div>
+</header>
+
+<section class="hero">
+  <h1>Understand Any <span>Question</span></h1>
+  <p>
+    Don't just memorize. Understand easily!<br>
+    Tamil + Tanglish + English Exam Answers
+  </p>
 </section>
 
-<section id="accounts" class="view">
-  <div class="page-head"><div class="icon">📒</div><div><h1>Accounts <span class="ta">கணக்கியல்</span></h1><p>Useful bookkeeping and business calculators — enter your figures to see each result.</p></div><button class="btn back" onclick="openView('home')">← Home / முகப்பு</button></div>
-  <h2 class="section-title">Accounting calculator studio <span class="ta">கணக்கீடுகள்</span></h2>
-  <div class="tool-grid">
-    <article class="card"><h3>Journal & Trial Balance <span class="ta">ஜர்னல் & இருப்பாய்வு</span></h3><p class="hint">Add debit and credit lines. Balanced entries have equal totals.</p><div class="table-wrap"><table><thead><tr><th>Account name</th><th>Debit ₹</th><th>Credit ₹</th><th></th></tr></thead><tbody id="journalRows"></tbody></table></div><button class="small-btn" onclick="addJournalRow()">＋ Add line / வரி சேர்</button><button class="calc-btn" onclick="journalTotal()">Check balance / சரிபார்</button><div id="journalOut" class="out">Enter a journal entry to begin.</div></article>
-    <article class="card"><h3>Profit & Loss <span class="ta">லாப நட்டம்</span></h3><p class="hint">Quick trading result from sales, costs and expenses.</p><div class="fields"><div class="field"><label>Sales / விற்பனை (₹)</label><input id="sales" type="number" value="0"></div><div class="field"><label>Opening stock / தொடக்க இருப்பு (₹)</label><input id="opening" type="number" value="0"></div><div class="field"><label>Purchases / கொள்முதல் (₹)</label><input id="purchases" type="number" value="0"></div><div class="field"><label>Closing stock / இறுதி இருப்பு (₹)</label><input id="closing" type="number" value="0"></div><div class="field"><label>Other expenses / செலவுகள் (₹)</label><input id="expenses" type="number" value="0"></div></div><button class="calc-btn" onclick="profitCalc()">Calculate / கணக்கிடு</button><div id="profitOut" class="out">Gross profit = Sales − Cost of goods sold.</div></article>
-    <article class="card"><h3>GST Calculator <span class="ta">ஜிஎஸ்டி கணக்கீடு</span></h3><p class="hint">Simple rate calculator. Select intra-state or inter-state supply.</p><div class="fields"><div class="field"><label>Amount before GST / வரி முன் தொகை</label><input id="gstAmount" type="number" value="1000"></div><div class="field"><label>GST rate / விகிதம்</label><select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div><div class="field"><label>Supply type / விநியோகம்</label><select id="gstType"><option value="intra">Intra-state (CGST + SGST)</option><option value="inter">Inter-state (IGST)</option></select></div></div><button class="calc-btn" onclick="gstCalc()">Calculate / கணக்கிடு</button><div id="gstOut" class="out">Tax amount and invoice total appear here.</div></article>
-    <article class="card"><h3>Depreciation <span class="ta">தேய்மானம்</span></h3><p class="hint">Estimate one year using straight-line or written-down value method.</p><div class="fields"><div class="field"><label>Asset cost (₹)</label><input id="assetCost" type="number" value="100000"></div><div class="field"><label>Salvage value (₹)</label><input id="salvage" type="number" value="10000"></div><div class="field"><label>Useful life (years)</label><input id="life" type="number" value="5"></div><div class="field"><label>Method</label><select id="depMethod"><option value="slm">Straight-line</option><option value="wdv">Written-down value</option></select></div><div class="field"><label>WDV rate (%)</label><input id="depRate" type="number" value="15"></div></div><button class="calc-btn" onclick="depCalc()">Calculate / கணக்கிடு</button><div id="depOut" class="out">Annual depreciation will appear here.</div></article>
-    <article class="card"><h3>Break-even Point <span class="ta">சமநிலை விற்பனை</span></h3><p class="hint">Find units to sell before the business starts making profit.</p><div class="fields"><div class="field"><label>Fixed costs (₹)</label><input id="fixedCost" type="number" value="50000"></div><div class="field"><label>Selling price per unit (₹)</label><input id="unitPrice" type="number" value="500"></div><div class="field"><label>Variable cost per unit (₹)</label><input id="unitCost" type="number" value="300"></div></div><button class="calc-btn" onclick="breakEvenCalc()">Calculate / கணக்கிடு</button><div id="breakOut" class="out">Break-even units will appear here.</div></article>
-    <article class="card"><h3>Current Ratio <span class="ta">நடப்பு விகிதம்</span></h3><p class="hint">A basic liquidity measure: current assets divided by current liabilities.</p><div class="fields"><div class="field"><label>Current assets (₹)</label><input id="currentAssets" type="number" value="150000"></div><div class="field"><label>Current liabilities (₹)</label><input id="currentLiabilities" type="number" value="75000"></div></div><button class="calc-btn" onclick="ratioCalc()">Calculate / கணக்கிடு</button><div id="ratioOut" class="out">Current ratio = assets ÷ liabilities.</div></article>
-  </div>
-  <section class="learn"><h2>Learn Accounts <span class="ta">கணக்கியல் கற்போம்</span></h2><p class="learn-intro">Start with the basics and build up, one idea at a time.</p><div class="lesson-grid">
-   <article class="lesson"><h3>1. The accounting equation</h3><p>Assets = Liabilities + Owner’s Equity. Every transaction keeps both sides equal.<br><span class="ta">சொத்துகள் = பொறுப்புகள் + உரிமையாளர் முதலீடு. ஒவ்வொரு பரிவர்த்தனையிலும் இருபக்கமும் சமமாக இருக்கும்.</span></p></article>
-   <article class="lesson"><h3>2. Debit and credit</h3><p>Each journal entry records equal total debits and credits. Assets and expenses usually increase on debit; liabilities, equity and income usually increase on credit.<br><span class="ta">ஒவ்வொரு ஜர்னல் பதிவிலும் மொத்த பற்று மற்றும் வரவு சமமாகும்.</span></p></article>
-   <article class="lesson"><h3>3. Journal to ledger</h3><p>Record transactions by date in the journal, then group each account in the ledger. The trial balance checks that debit and credit totals agree.<br><span class="ta">நாள்வாரியாக ஜர்னலில் பதிவு செய்து, பின்னர் லெட்ஜரில் கணக்கு வாரியாகத் தொகுக்கவும்.</span></p></article>
-   <article class="lesson"><h3>4. Trading & profit</h3><p>Cost of goods sold = Opening stock + Purchases − Closing stock. Gross profit = Sales − Cost of goods sold.<br><span class="ta">விற்பனைச் செலவு = தொடக்க இருப்பு + கொள்முதல் − இறுதி இருப்பு.</span></p></article>
-   <article class="lesson"><h3>5. Balance sheet</h3><p>A snapshot of what a business owns and owes on a date. Check that assets equal liabilities plus equity.<br><span class="ta">ஒரு குறிப்பிட்ட நாளில் நிறுவனத்தின் சொத்துகள் மற்றும் கடன்களின் நிலை அறிக்கை.</span></p></article>
-   <article class="lesson"><h3>6. Depreciation</h3><p>Depreciation allocates an asset’s depreciable cost over its useful life. The method and tax treatment depend on the purpose and rules used.<br><span class="ta">சொத்தின் பயன்படுத்தக்கூடிய காலத்தில் அதன் மதிப்பைக் கட்டங்களாகச் செலவாகப் பகிர்வதே தேய்மானம்.</span></p></article>
-  </div><div class="tutor"><h3>Ask the AI Accounts Tutor <span class="ta">AI கணக்கியல் ஆசிரியரிடம் கேளுங்கள்</span></h3><p>Ask for a concept explanation in English and Tamil. Check important entries with your course standards.</p><div class="tutor-row"><input id="accountQuestion" placeholder="Example: Explain the golden rules of accounting"><button class="calc-btn" onclick="askTutor('account')">Ask / கேள்</button></div><div id="accountAnswer" class="tutor-answer"></div></div></section>
-</section>
+<main class="container">
 
-<section id="tax" class="view">
-  <div class="page-head"><div class="icon">🧾</div><div><h1>Income Tax <span class="ta">வருமானவரி</span></h1><p>India • Tax Year 2026–27 • Compare a simplified individual estimate.</p></div><button class="btn back" onclick="openView('home')">← Home / முகப்பு</button></div>
-  <div class="notice">This is an educational estimate for an individual with ordinary slab-rate income. Special-rate capital gains, surcharge edge cases, business-specific elections, and other exceptions can change the result. For filing or payment, confirm in the <a class="link" href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-and-tax-estimator-um" target="_blank" rel="noopener">official Income Tax Department estimator</a>.</div>
-  <div class="tool-grid">
-   <article class="card"><h3>Income & Regime Comparison <span class="ta">வருமானம் மற்றும் வரி முறை ஒப்பீடு</span></h3><p class="hint">Enter annual income amounts. New-regime slabs and ₹75,000 standard deduction are included; old-regime estimate uses its standard deduction and the deductions you enter.</p><div class="fields">
-    <div class="field"><label>Salary / சம்பளம் (₹)</label><input id="taxSalary" type="number" value="0"></div><div class="field"><label>House property income / வீட்டு வருமானம்</label><input id="taxHouse" type="number" value="0"></div><div class="field"><label>Business or profession / தொழில் வருமானம்</label><input id="taxBusiness" type="number" value="0"></div><div class="field"><label>Other slab-rate income / இதர சாதாரண வருமானம்</label><input id="taxOther" type="number" value="0"></div><div class="field"><label>Old regime eligible deductions / பழைய முறைக் கழிவுகள்</label><input id="taxDeductions" type="number" value="0"></div>
-    <div class="field"><label>Age for old-regime basic exemption</label><select id="taxAge"><option value="under60">Under 60</option><option value="60to79">60–79</option><option value="80plus">80 or above</option></select></div>
-   </div><button class="calc-btn taxbtn" onclick="taxCalc()">Compare tax / வரி கணக்கிடு</button><div id="taxOut" class="out">Enter figures to estimate both regimes.</div></article>
-   <article class="card"><h3>Advance Tax Check <span class="ta">முன்கூட்டிய வரி</span></h3><p class="hint">A rough check based on estimated total tax less TDS. Advance-tax instalment rules may apply.</p><div class="fields"><div class="field"><label>Estimated tax payable (₹)</label><input id="advanceTax" type="number" value="0"></div><div class="field"><label>TDS already deducted (₹)</label><input id="tds" type="number" value="0"></div></div><button class="calc-btn taxbtn" onclick="advanceCalc()">Check / சரிபார்</button><div id="advanceOut" class="out">Balance estimate appears here.</div></article>
-  </div>
-  <section class="learn"><h2>Learn Income Tax <span class="ta">வருமானவரி கற்போம்</span></h2><p class="learn-intro">Simple concepts for understanding an individual income-tax estimate.</p><div class="lesson-grid">
-   <article class="lesson"><h3>1. Tax year</h3><p>Tax Year 2026–27 covers income earned from 1 April 2026 to 31 March 2027 under the Income-tax Act, 2025.<br><span class="ta">2026 ஏப்ரல் 1 முதல் 2027 மார்ச் 31 வரை ஈட்டிய வருமானம் Tax Year 2026–27.</span></p></article>
-   <article class="lesson"><h3>2. Income heads</h3><p>Income is grouped into categories such as salary, house property, business or profession, capital gains and other sources. Rules differ by category.<br><span class="ta">சம்பளம், வீட்டு சொத்து, தொழில், மூலதன ஆதாயம், பிற வருமானம் என வகைப்படுத்தப்படும்.</span></p></article>
-   <article class="lesson"><h3>3. Slab rates</h3><p>For the new regime, ordinary taxable income is charged in bands. The tax rate applies only to the part inside each band.<br><span class="ta">புதிய முறையில் வருமானம் அடுக்கு வரம்புகளாகப் பிரிக்கப்படும்; ஒவ்வொரு அடுக்கிற்கும் அதன் விகிதம் பொருந்தும்.</span></p></article>
-   <article class="lesson"><h3>4. Deductions</h3><p>Deductions reduce taxable income only when the chosen regime and current rules allow them. Do not assume every investment or expense qualifies.<br><span class="ta">தேர்ந்தெடுத்த வரி முறையும் தற்போதைய விதிகளும் அனுமதித்தால் மட்டுமே கழிவுகள் பொருந்தும்.</span></p></article>
-   <article class="lesson"><h3>5. Rebate & cess</h3><p>A rebate may reduce tax for eligible resident individuals. Health and Education Cess is added after income tax and applicable rebate.<br><span class="ta">தகுதியுள்ள குடியிருப்பாளருக்கு வரித் தள்ளுபடி கிடைக்கலாம்; அதன் பின் செஸ் சேர்க்கப்படும்.</span></p></article>
-   <article class="lesson"><h3>6. TDS & advance tax</h3><p>TDS and advance-tax payments are credited against final liability. A return calculation may include other adjustments and deadlines.<br><span class="ta">TDS மற்றும் முன்கூட்டிய வரி இறுதி வரிப் பொறுப்பில் வரவு வைக்கப்படும்.</span></p></article>
-  </div><div class="tutor"><h3>Ask the AI Income Tax Tutor <span class="ta">AI வருமானவரி ஆசிரியரிடம் கேளுங்கள்</span></h3><p>Ask for a learning explanation. For personal decisions, verify current rules using the official portal or a tax professional.</p><div class="tutor-row"><input id="taxQuestion" placeholder="Example: How does tax rebate work?"><button class="calc-btn taxbtn" onclick="askTutor('tax')">Ask / கேள்</button></div><div id="taxAnswer" class="tutor-answer"></div></div></section>
-</section>
+  <section class="panel">
+
+    <label for="question">Your Question</label>
+
+    <textarea id="question"
+      placeholder="Example: What is Marketing?"></textarea>
+
+    <div class="options">
+
+      <div>
+        <label for="subject">Subject (optional)</label>
+        <select id="subject">
+          <option>General</option>
+          <option>Marketing</option>
+          <option>Accounting</option>
+          <option>Banking</option>
+          <option>Income Tax</option>
+          <option>Computer Science</option>
+          <option>Business Studies</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="marks">Answer Length</label>
+        <select id="marks">
+          <option value="2">2 Marks</option>
+          <option value="5">5 Marks</option>
+          <option value="10">10 Marks</option>
+          <option value="12">12 Marks</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="main-btn" onclick="explainQuestion()">
+      ✨ Explain My Question
+    </button>
+
+    <div class="error-notice" id="errorNotice" role="alert" hidden>
+      <span id="errorMessage"></span>
+      <button type="button" onclick="retryLastRequest()">Try again</button>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite">
+      Ready to explain questions from any subject.
+    </p>
+
+  </section>
+
+  <section class="result" id="result">
+
+    <h2>📖 Your Explanation</h2>
+    <div class="speech-toolbar">
+      <label for="speechSpeed">Speech speed <span id="speechSpeedValue">0.9×</span>
+        <input id="speechSpeed" type="range" min="0.6" max="1.4" step="0.1" value="0.9">
+      </label>
+      <button type="button" onclick="stopSpeaking()">⏹ Stop speaking</button>
+    </div>
+
+    <div class="answer-card">
+      <h3>🇮🇳 Easy Tamil Explanation</h3>
+      <p id="tamil"></p>
+      <div class="actions">
+        <button onclick="speak('tamil','ta-IN')">🔊 Listen Tamil</button>
+        <button onclick="copyText('tamil')">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="answer-card">
+      <h3>💬 Easy Tanglish Explanation</h3>
+      <p id="tanglish"></p>
+      <div class="actions">
+        <button onclick="speak('tanglish','en-IN')">🔊 Listen</button>
+        <button onclick="copyText('tanglish')">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="answer-card">
+      <h3>📝 English Exam Answer</h3>
+      <p id="english"></p>
+      <div class="actions">
+        <button onclick="speak('english','en-US')">🔊 Listen</button>
+        <button onclick="copyText('english')">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="answer-card">
+      <h3>💡 Real Life Example</h3>
+      <p id="example"></p>
+    </div>
+
+    <div class="answer-card">
+      <h3>⭐ Important Keywords</h3>
+      <p id="keywords"></p>
+    </div>
+
+    <div class="answer-card">
+      <h3>🔁 Key Points for Revision</h3>
+      <ul id="revision"></ul>
+    </div>
+
+    <div class="answer-card">
+      <h3>📚 Difficult Words, Simply Explained</h3>
+      <ul id="difficultWords"></ul>
+    </div>
+
+  </section>
+
+  <section class="panel history">
+    <h3>🕘 Previous Questions</h3>
+    <div id="historyList">
+      <p class="status">Your question history will appear here.</p>
+    </div>
+    <button class="actions" onclick="clearHistory()">
+      Clear History
+    </button>
+  </section>
+
 </main>
-<footer class="foot">JESUSTYSON LEARN · Study tools for learning purposes · English + தமிழ்</footer>
+
+<footer>
+  <p>JESUSTYSON AI © 2026</p>
+  <p>Learn Smart. Understand Better.</p>
+</footer>
+
 <script>
-const API='https://jesustyson-ai.jamaltyson378.workers.dev/api/explain';
-function openView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='accounts'&&!document.querySelector('#journalRows tr')){addJournalRow();addJournalRow()}}
-let language='en';function setLang(lang){language=lang;document.documentElement.lang=lang==='ta'?'ta':'en';document.getElementById('enBtn').classList.toggle('active',lang==='en');document.getElementById('taBtn').classList.toggle('active',lang==='ta');document.querySelectorAll('.ta').forEach(el=>el.style.display=lang==='ta'?'inline':'none');document.querySelectorAll('.choice .ta').forEach(el=>el.style.display=lang==='ta'?'inline':'none')}
-function num(id){return Math.max(0,Number(document.getElementById(id).value)||0)}function money(v){return '₹'+Math.round(v).toLocaleString('en-IN')}
-function addJournalRow(){let tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="Account name" placeholder="e.g. Cash"></td><td><input class="dr" type="number" min="0" value="0" aria-label="Debit"></td><td><input class="cr" type="number" min="0" value="0" aria-label="Credit"></td><td><button class="small-btn" onclick="this.closest(\'tr\').remove()">×</button></td>';document.getElementById('journalRows').appendChild(tr)}
-function journalTotal(){let d=0,c=0;document.querySelectorAll('#journalRows tr').forEach(r=>{d+=Math.max(0,Number(r.querySelector('.dr').value)||0);c+=Math.max(0,Number(r.querySelector('.cr').value)||0)});let balanced=Math.abs(d-c)<.005;document.getElementById('journalOut').innerHTML='<b>'+ (balanced?'Balanced ✓':'Not balanced yet')+'</b>\nTotal debit: '+money(d)+'\nTotal credit: '+money(c)+'\nDifference: '+money(Math.abs(d-c))+(balanced?'\nYour entry balances; check account names and supporting documents.':'\nAdd or correct a line so total debit equals total credit.') }
-function profitCalc(){let sales=num('sales'),cogs=num('opening')+num('purchases')-num('closing'),gross=sales-cogs,net=gross-num('expenses');document.getElementById('profitOut').innerHTML='Cost of goods sold: <b>'+money(cogs)+'</b>\nGross profit / (loss): <b>'+money(gross)+'</b>\nNet profit / (loss): <b>'+money(net)+'</b>\nGross profit = sales − cost of goods sold.'}
-function gstCalc(){let a=num('gstAmount'),rate=num('gstRate'),tax=a*rate/100,half=tax/2,inter=document.getElementById('gstType').value==='inter';document.getElementById('gstOut').innerHTML='Taxable amount: <b>'+money(a)+'</b>\n'+(inter?'IGST':'CGST')+': <b>'+money(inter?tax:half)+'</b>'+(!inter?'\nSGST: <b>'+money(half)+'</b>':'')+'\nInvoice total: <b>'+money(a+tax)+'</b>\nConfirm the applicable rate and place-of-supply rules.'}
-function depCalc(){let cost=num('assetCost'),salv=num('salvage'),life=num('life'),method=document.getElementById('depMethod').value,rate=num('depRate')/100;if(!life){document.getElementById('depOut').textContent='Enter useful life greater than zero.';return}let annual=method==='slm'?Math.max(0,(cost-salv)/life):cost*rate;document.getElementById('depOut').innerHTML=(method==='slm'?'Straight-line':'WDV first year')+' depreciation: <b>'+money(annual)+'</b>\nClosing book value (estimate): <b>'+money(Math.max(salv,cost-annual))+'</b>\nAccounting and tax depreciation rules can differ.'}
-function breakEvenCalc(){let f=num('fixedCost'),p=num('unitPrice'),v=num('unitCost'),m=p-v;if(m<=0){document.getElementById('breakOut').textContent='Selling price must be higher than variable cost per unit.';return}let units=f/m;document.getElementById('breakOut').innerHTML='Contribution per unit: <b>'+money(m)+'</b>\nBreak-even quantity: <b>'+Math.ceil(units).toLocaleString('en-IN')+' units</b>\nBreak-even sales: <b>'+money(units*p)+'</b>'}
-function ratioCalc(){let a=num('currentAssets'),l=num('currentLiabilities');document.getElementById('ratioOut').innerHTML='Current ratio: <b>'+(l?(a/l).toFixed(2)+' : 1':'Not defined (liabilities are zero)')+'</b>\nFormula: current assets ÷ current liabilities.'}
-function slabTax(income,slabs){let tax=0,lower=0;for(const [upper,rate] of slabs){let part=Math.max(0,Math.min(income,upper)-lower);tax+=part*rate;lower=upper;if(income<=upper)break}if(income>lower)tax+=(income-lower)*slabs[slabs.length-1][1];return tax}
-const newSlabs=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
-function taxCalc(){let gross=num('taxSalary')+num('taxHouse')+num('taxBusiness')+num('taxOther'),age=document.getElementById('taxAge').value,oldStd=50000,newTaxable=Math.max(0,gross-75000),oldEx=age==='80plus'?500000:age==='60to79'?300000:250000,oldDed=num('taxDeductions'),oldTaxable=Math.max(0,gross-oldStd-oldDed);let nt=slabTax(newTaxable,newSlabs),rebate=newTaxable<=1200000?Math.min(nt,60000):Math.max(0,Math.min(60000,nt-(newTaxable-1200000))),newBase=Math.max(0,nt-rebate);let oldSlabs=age==='under60'?[[250000,0],[500000,.05],[1000000,.20],[Infinity,.30]]:age==='60to79'?[[300000,0],[500000,.05],[1000000,.20],[Infinity,.30]]:[[500000,0],[1000000,.20],[Infinity,.30]];let ot=slabTax(oldTaxable,oldSlabs),oldRebate=oldTaxable<=500000?Math.min(ot,12500):0,oldBase=Math.max(0,ot-oldRebate),newTotal=newBase*1.04,oldTotal=oldBase*1.04;let best=newTotal<=oldTotal?'New regime':'Old regime';document.getElementById('taxOut').innerHTML='Gross income entered: <b>'+money(gross)+'</b>\nNEW regime taxable income (after ₹75,000 standard deduction): '+money(newTaxable)+'\nNew regime estimated tax incl. 4% cess: <b>'+money(newTotal)+'</b> (rebate applied: '+money(rebate)+')\n\nOLD regime taxable income (after ₹50,000 standard deduction and entered deductions): '+money(oldTaxable)+'\nOld regime estimated tax incl. 4% cess: <b>'+money(oldTotal)+'</b> (rebate, if eligible: '+money(oldRebate)+')\n\nLower estimate from these inputs: <b>'+best+'</b>\nAssumes resident individual, ordinary slab income, no surcharge or special-rate items. Verify eligible deductions and current law.'}
-function advanceCalc(){let t=num('advanceTax'),d=num('tds'),due=Math.max(0,t-d);document.getElementById('advanceOut').innerHTML='Estimated balance after TDS: <b>'+money(due)+'</b>\nThis simple result does not determine instalments, interest, or whether advance tax is legally due.'}
-async function askTutor(kind){let input=document.getElementById(kind==='account'?'accountQuestion':'taxQuestion'),out=document.getElementById(kind==='account'?'accountAnswer':'taxAnswer'),q=input.value.trim();if(!q){out.textContent='Type a question first.';return}out.textContent='Preparing an explanation… / விளக்கம் தயாராகிறது…';try{let r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,subject:kind==='account'?'Accounting':'India Income Tax, Tax Year 2026-27',marks:'5'})});let d=await r.json();if(!r.ok)throw Error(d.error||'Service unavailable');out.textContent='ENGLISH\n'+d.answer.english+'\n\nதமிழ்\n'+d.answer.tamil}catch(e){out.textContent='Could not get an answer: '+e.message}}
-setLang('en');
+
+const API_BASE_URL = (window.JESUSTYSON_API_URL || "https://jesustyson-ai.jamaltyson378.workers.dev").replace(/\/+$/, "");
+const API_ENDPOINT = API_BASE_URL + "/api/explain";
+let requestInFlight = false;
+let lastRequest = null;
+let speechRate = 0.9;
+
+function setBusy(busy) {
+  requestInFlight = busy;
+  const button = document.querySelector(".main-btn");
+  if (!button) return;
+  button.disabled = busy;
+  button.setAttribute("aria-busy", String(busy));
+  button.innerHTML = busy ? '<span class="spinner" aria-hidden="true"></span>Thinking through your question…' : "✨ Explain My Question";
+}
+
+function showError(message, retryable = true) {
+  document.getElementById("errorMessage").textContent = message;
+  document.getElementById("errorNotice").hidden = false;
+  document.querySelector("#errorNotice button").hidden = !retryable || !lastRequest;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("status").textContent = "We could not generate an explanation.";
+}
+
+function clearError() {
+  document.getElementById("errorNotice").hidden = true;
+  document.getElementById("errorMessage").textContent = "";
+}
+
+function makeList(id, entries, renderEntry) {
+  const list = document.getElementById(id);
+  list.replaceChildren();
+  (Array.isArray(entries) ? entries : []).forEach(entry => {
+    const item = document.createElement("li");
+    item.textContent = renderEntry(entry);
+    list.appendChild(item);
+  });
+  if (!list.children.length) {
+    const item = document.createElement("li");
+    item.textContent = "No additional notes for this answer.";
+    list.appendChild(item);
+  }
+}
+
+function renderAnswer(answer) {
+  document.getElementById("tamil").textContent = answer.tamil || "";
+  document.getElementById("tanglish").textContent = answer.tanglish || "";
+  document.getElementById("english").textContent = answer.english || "";
+  document.getElementById("example").textContent = answer.example || "";
+  document.getElementById("keywords").textContent = Array.isArray(answer.keywords) ? answer.keywords.join(", ") : (answer.keywords || "");
+  makeList("revision", answer.revisionPoints, item => String(item));
+  makeList("difficultWords", answer.difficultWords, item => {
+    if (item && typeof item === "object") return String(item.word || "") + ": " + String(item.meaning || "");
+    return String(item);
+  });
+  clearError();
+  document.getElementById("result").style.display = "block";
+}
+
+function readHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("jt_history") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveHistory(entry) {
+  try {
+    const history = readHistory().filter(item => {
+      const oldQuestion = typeof item === "string" ? item : item.question;
+      return oldQuestion !== entry.question;
+    });
+    history.unshift(entry);
+    localStorage.setItem("jt_history", JSON.stringify(history.slice(0, 10)));
+    displayHistory();
+  } catch (_) {
+    document.getElementById("status").textContent = "Answer ready. Browser storage is unavailable, so this question was not saved.";
+  }
+}
+
+async function explainQuestion(requestOverride) {
+  if (requestInFlight) return;
+  const payload = requestOverride || {
+    question: document.getElementById("question").value.trim(),
+    subject: document.getElementById("subject").value.trim(),
+    marks: document.getElementById("marks").value
+  };
+  if (!payload.question) {
+    showError("Enter a question first, and I’ll explain it.", false);
+    document.getElementById("question").focus();
+    return;
+  }
+  lastRequest = payload;
+  setBusy(true);
+  clearError();
+  document.getElementById("status").textContent = "Preparing a clear, marks-based explanation…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 45000);
+  try {
+    const response = await fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    let data = {};
+    try { data = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(data.error || "The explanation service is temporarily unavailable.");
+    if (!data.answer || !data.answer.english || !data.answer.tamil || !data.answer.tanglish) {
+      throw new Error("The service returned an incomplete answer. Please try again.");
+    }
+    renderAnswer(data.answer);
+    saveHistory({
+      question: payload.question,
+      subject: payload.subject || "",
+      marks: String(payload.marks || "5"),
+      answer: data.answer,
+      savedAt: Date.now()
+    });
+    document.getElementById("status").textContent = "Explanation ready. Your answer is saved in this browser.";
+    document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      showError("This is taking longer than expected. Check your connection and try again.");
+    } else if (error instanceof TypeError) {
+      showError("Could not reach the explanation service. Check that the Cloudflare Worker is deployed and connected.");
+    } else {
+      showError(error.message || "Something went wrong. Please try again.");
+    }
+  } finally {
+    clearTimeout(timeout);
+    setBusy(false);
+  }
+}
+
+function retryLastRequest() {
+  if (lastRequest) explainQuestion(lastRequest);
+}
+
+function displayHistory() {
+  const history = readHistory();
+  const list = document.getElementById("historyList");
+  list.replaceChildren();
+  if (!history.length) {
+    const empty = document.createElement("p");
+    empty.className = "status";
+    empty.textContent = "Your question history will appear here.";
+    list.appendChild(empty);
+    return;
+  }
+  history.forEach(entry => {
+    const question = typeof entry === "string" ? entry : entry.question;
+    if (!question) return;
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "history-item";
+    row.textContent = "📘 " + question;
+    row.addEventListener("click", () => {
+      document.getElementById("question").value = question;
+      if (typeof entry === "string" || !entry.answer) {
+        document.getElementById("subject").value = "General";
+        explainQuestion();
+        return;
+      }
+      document.getElementById("subject").value = entry.subject || "General";
+      document.getElementById("marks").value = entry.marks || "5";
+      renderAnswer(entry.answer);
+      document.getElementById("status").textContent = "Opened a saved answer from this browser.";
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    list.appendChild(row);
+  });
+}
+
+function clearHistory() {
+  if (confirm("Clear all previous questions?")) {
+    localStorage.removeItem("jt_history");
+    displayHistory();
+  }
+}
+
+function speak(id, language) {
+  if (!("speechSynthesis" in window)) {
+    showError("Speech playback is not supported in this browser.", false);
+    return;
+  }
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(document.getElementById(id).innerText);
+  speech.lang = language;
+  speech.rate = speechRate;
+  speechSynthesis.speak(speech);
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Copied successfully!"))
+      .catch(() => alert("Copy not supported. Please select the text."));
+    return;
+  }
+  alert("Copy is unavailable in this browser. Please select the text.");
+}
+
+document.getElementById("speechSpeed").addEventListener("input", event => {
+  speechRate = Number(event.target.value);
+  document.getElementById("speechSpeedValue").textContent = speechRate.toFixed(1) + "×";
+});
+
+displayHistory();
+
 </script>
-</body></html>
+
+</body>
+</html>
