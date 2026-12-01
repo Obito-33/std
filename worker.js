@@ -1,6 +1,6 @@
 const MODEL_NAME = "gemini-3.5-flash";
 const MAX_QUESTION_LENGTH = 6000;
-const MAX_BODY_BYTES = 14000;
+const MAX_BODY_BYTES = 24000;
 const API_TIMEOUT_MS = 35000;
 
 function responseHeaders(origin) {
