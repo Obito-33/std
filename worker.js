@@ -188,7 +188,28 @@ async function explain(request, env, url, origin) {
   }
 
   if (providerResponse.status === 429) {
-    return jsonResponse({ error: "The AI service is busy right now. Wait a moment and try again." }, 429, origin);
+    let providerError = {};
+    try {
+      const body = await providerResponse.json();
+      providerError = body && body.error ? body.error : {};
+    } catch (_) {}
+    const providerMessage = String(providerError.message || "").slice(0, 400);
+    const retryAfter = Number(providerResponse.headers.get("Retry-After") || 0);
+    console.warn("Gemini rate limit reached", JSON.stringify({
+      httpStatus: 429,
+      status: providerError.status || "RESOURCE_EXHAUSTED",
+      message: providerMessage,
+      retryAfterSeconds: retryAfter || null
+    }));
+
+    const isDailyLimit = /per day|perday|requests.?per.?day|daily|RPD/i.test(providerMessage);
+    const waitHint = retryAfter > 0
+      ? " Retry after about " + Math.ceil(retryAfter) + " seconds."
+      : " Wait a minute and retry.";
+    const error = isDailyLimit
+      ? "Gemini’s daily limit for this model may be reached. Check AI Studio’s Rate Limits page for this project and try again after it resets."
+      : "Gemini’s request limit for this model was reached." + waitHint + " If it keeps happening, check AI Studio’s Rate Limits page.";
+    return jsonResponse({ error }, 429, origin);
   }
   if (!providerResponse.ok) {
     let providerError = {};
