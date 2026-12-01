@@ -28,7 +28,7 @@ The repository includes the frontend as a static asset and the API in the same W
 5. Deploy:
    npx wrangler deploy
 
-The deployed Worker serves the page and /api/explain. The public Cloudflare URL is shown by Wrangler after deployment. The repository's GitHub Pages URL will not run the Worker backend by itself; use the deployed Cloudflare Worker URL or configure a separate API deployment and set window.JESUSTYSON_API_URL in index.html to that API's origin. For a separate frontend origin, set the Cloudflare Worker environment variable ALLOWED_ORIGIN to the exact frontend origin.
+The deployed Worker serves the page and /api/explain. The public Cloudflare URL is shown by Wrangler after deployment. The GitHub Pages frontend is configured to call this Worker too; the Worker allows the exact origin https://obito-33.github.io. If you change the frontend URL, set ALLOWED_ORIGIN on the Worker to that exact origin (or a comma-separated list of approved origins) and set window.JESUSTYSON_API_URL in index.html to the Worker origin.
 
 The Worker expects the secret GEMINI_API_KEY. The model defaults to gemini-3.5-flash and can be changed using the non-secret GEMINI_MODEL variable. Do not commit .dev.vars or any API key.
 
