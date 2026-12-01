@@ -209,6 +209,20 @@ footer {
     padding: 18px 5%;
   }
 }
+
+button:disabled { cursor: wait; opacity: .65; }
+.answer-card ul { padding-left: 1.25rem; color: #e0e8f5; }
+.answer-card li { margin: .45rem 0; line-height: 1.6; }
+.speech-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin: -4px 0 18px; color: #aab6ca; font-size: 13px; }
+.speech-toolbar label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: normal; }
+.speech-toolbar input { accent-color: #51d5ff; width: 110px; }
+.error-notice { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border: 1px solid #8f4655; border-radius: 10px; background: #351d2a; color: #ffdce3; line-height: 1.5; }
+.error-notice[hidden] { display: none; }
+.error-notice button { flex: 0 0 auto; padding: 9px 12px; background: #62313e; color: white; }
+.spinner { display: inline-block; width: 15px; height: 15px; margin-right: 8px; vertical-align: -2px; border: 2px solid #07111e66; border-top-color: #07111e; border-radius: 50%; animation: spin .75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
 </style>
 </head>
 
@@ -231,7 +245,7 @@ footer {
 
   <section class="panel">
 
-    <label>Your Question</label>
+    <label for="question">Your Question</label>
 
     <textarea id="question"
       placeholder="Example: What is Marketing?"></textarea>
@@ -239,7 +253,7 @@ footer {
     <div class="options">
 
       <div>
-        <label>Subject</label>
+        <label for="subject">Subject (optional)</label>
         <select id="subject">
           <option>General</option>
           <option>Marketing</option>
@@ -253,7 +267,7 @@ footer {
       </div>
 
       <div>
-        <label>Answer Length</label>
+        <label for="marks">Answer Length</label>
         <select id="marks">
           <option value="2">2 Marks</option>
           <option value="5">5 Marks</option>
@@ -268,8 +282,13 @@ footer {
       ✨ Explain My Question
     </button>
 
-    <p class="status" id="status">
-      Frontend Demo Mode
+    <div class="error-notice" id="errorNotice" role="alert" hidden>
+      <span id="errorMessage"></span>
+      <button type="button" onclick="retryLastRequest()">Try again</button>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite">
+      Ready to explain questions from any subject.
     </p>
 
   </section>
@@ -277,6 +296,12 @@ footer {
   <section class="result" id="result">
 
     <h2>📖 Your Explanation</h2>
+    <div class="speech-toolbar">
+      <label for="speechSpeed">Speech speed <span id="speechSpeedValue">0.9×</span>
+        <input id="speechSpeed" type="range" min="0.6" max="1.4" step="0.1" value="0.9">
+      </label>
+      <button type="button" onclick="stopSpeaking()">⏹ Stop speaking</button>
+    </div>
 
     <div class="answer-card">
       <h3>🇮🇳 Easy Tamil Explanation</h3>
@@ -315,6 +340,16 @@ footer {
       <p id="keywords"></p>
     </div>
 
+    <div class="answer-card">
+      <h3>🔁 Key Points for Revision</h3>
+      <ul id="revision"></ul>
+    </div>
+
+    <div class="answer-card">
+      <h3>📚 Difficult Words, Simply Explained</h3>
+      <ul id="difficultWords"></ul>
+    </div>
+
   </section>
 
   <section class="panel history">
@@ -336,162 +371,218 @@ footer {
 
 <script>
 
-const demoAnswers = {
-  marketing: {
-    tamil: `Marketing என்றால் ஒரு பொருள் அல்லது சேவையை மக்களிடம் அறிமுகப்படுத்தி, அதை வாங்குவதற்கு ஆர்வத்தை உருவாக்குவது.
+const API_BASE_URL = (window.JESUSTYSON_API_URL || "").replace(/\\/+$/, "");
+const API_ENDPOINT = API_BASE_URL + "/api/explain";
+let requestInFlight = false;
+let lastRequest = null;
+let speechRate = 0.9;
 
-எளிமையாக சொன்னால், ஒரு Business-ஐ மக்களிடம் Promote செய்வதுதான் Marketing.
+function setBusy(busy) {
+  requestInFlight = busy;
+  const button = document.querySelector(".main-btn");
+  if (!button) return;
+  button.disabled = busy;
+  button.setAttribute("aria-busy", String(busy));
+  button.innerHTML = busy ? '<span class="spinner" aria-hidden="true"></span>Thinking through your question…' : "✨ Explain My Question";
+}
 
-இதில் விளம்பரம், விற்பனை, வாடிக்கையாளர் தேவைகளைப் புரிந்துகொள்வது போன்றவை அடங்கும்.`,
-    tanglish: `Marketing na oru product illa service-ah makkal kitta introduce panni, atha vaanga interest create panrathu.
+function showError(message) {
+  document.getElementById("errorMessage").textContent = message;
+  document.getElementById("errorNotice").hidden = false;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("status").textContent = "We could not generate an explanation.";
+}
 
-Simple-ah sonna, oru business-ah customers kitta promote panrathuthaan Marketing.
+function clearError() {
+  document.getElementById("errorNotice").hidden = true;
+  document.getElementById("errorMessage").textContent = "";
+}
 
-Advertisement podrathu, offers kodukkurathu, customer needs-ah understand panrathu ellame marketing-la varum.`,
-    english: `Marketing is the process of identifying customer needs and wants and promoting goods and services to satisfy those needs.
-
-It includes activities such as advertising, selling, pricing and distribution.
-
-The main objective of marketing is to satisfy customers and achieve business goals.`,
-    example: `Oru hotel pudhu Chicken Burger introduce pannuthu. Instagram advertisement, special offers and posters moolama customers-ah attract pannuthu. Ithu Marketing-ku oru example.`,
-    keywords: `Customer Needs, Promotion, Advertising, Selling, Customer Satisfaction, Goods and Services`
-  }
-};
-
-function explainQuestion() {
-
-  const question = document.getElementById("question").value.trim();
-  const marks = document.getElementById("marks").value;
-
-  if (!question) {
-    alert("Please enter your question!");
-    return;
-  }
-
-  const key = question.toLowerCase();
-
-  let answer = null;
-
-  if (
-    key.includes("what is marketing") ||
-    key.includes("define marketing") ||
-    key.includes("marketing meaning")
-  ) {
-    answer = demoAnswers.marketing;
-  }
-
-  if (!answer) {
-    document.getElementById("status").innerText =
-      "This question needs an AI connection. Currently only the Marketing demo is available.";
-    document.getElementById("result").style.display = "none";
-    return;
-  }
-
-  let english = answer.english;
-
-  if (marks === "2") {
-    english = "Marketing is the process of identifying customer needs and promoting goods and services to satisfy those needs.";
-  }
-
-  document.getElementById("tamil").innerText = answer.tamil;
-  document.getElementById("tanglish").innerText = answer.tanglish;
-  document.getElementById("english").innerText = english;
-  document.getElementById("example").innerText = answer.example;
-  document.getElementById("keywords").innerText = answer.keywords;
-
-  document.getElementById("result").style.display = "block";
-
-  document.getElementById("status").innerText =
-    "Demo answer generated successfully!";
-
-  saveHistory(question);
-
-  document.getElementById("result").scrollIntoView({
-    behavior: "smooth"
+function makeList(id, entries, renderEntry) {
+  const list = document.getElementById(id);
+  list.replaceChildren();
+  (Array.isArray(entries) ? entries : []).forEach(entry => {
+    const item = document.createElement("li");
+    item.textContent = renderEntry(entry);
+    list.appendChild(item);
   });
+  if (!list.children.length) {
+    const item = document.createElement("li");
+    item.textContent = "No additional notes for this answer.";
+    list.appendChild(item);
+  }
 }
 
-function speak(id, language) {
+function renderAnswer(answer) {
+  document.getElementById("tamil").textContent = answer.tamil || "";
+  document.getElementById("tanglish").textContent = answer.tanglish || "";
+  document.getElementById("english").textContent = answer.english || "";
+  document.getElementById("example").textContent = answer.example || "";
+  document.getElementById("keywords").textContent = Array.isArray(answer.keywords) ? answer.keywords.join(", ") : (answer.keywords || "");
+  makeList("revision", answer.revisionPoints, item => String(item));
+  makeList("difficultWords", answer.difficultWords, item => {
+    if (item && typeof item === "object") return String(item.word || "") + ": " + String(item.meaning || "");
+    return String(item);
+  });
+  clearError();
+  document.getElementById("result").style.display = "block";
+}
 
-  if (!("speechSynthesis" in window)) {
-    alert("Speech is not supported in this browser.");
+function readHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("jt_history") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveHistory(entry) {
+  try {
+    const history = readHistory().filter(item => {
+      const oldQuestion = typeof item === "string" ? item : item.question;
+      return oldQuestion !== entry.question;
+    });
+    history.unshift(entry);
+    localStorage.setItem("jt_history", JSON.stringify(history.slice(0, 10)));
+    displayHistory();
+  } catch (_) {
+    document.getElementById("status").textContent = "Answer ready. Browser storage is unavailable, so this question was not saved.";
+  }
+}
+
+async function explainQuestion(requestOverride) {
+  if (requestInFlight) return;
+  const payload = requestOverride || {
+    question: document.getElementById("question").value.trim(),
+    subject: document.getElementById("subject").value.trim(),
+    marks: document.getElementById("marks").value
+  };
+  if (!payload.question) {
+    showError("Enter a question first, and I’ll explain it.");
+    document.getElementById("question").focus();
     return;
   }
-
-  speechSynthesis.cancel();
-
-  const text = document.getElementById(id).innerText;
-  const speech = new SpeechSynthesisUtterance(text);
-
-  speech.lang = language;
-  speech.rate = 0.85;
-
-  speechSynthesis.speak(speech);
+  lastRequest = payload;
+  setBusy(true);
+  clearError();
+  document.getElementById("status").textContent = "Preparing a clear, marks-based explanation…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 45000);
+  try {
+    const response = await fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    let data = {};
+    try { data = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(data.error || "The explanation service is temporarily unavailable.");
+    if (!data.answer || !data.answer.english || !data.answer.tamil || !data.answer.tanglish) {
+      throw new Error("The service returned an incomplete answer. Please try again.");
+    }
+    renderAnswer(data.answer);
+    saveHistory({
+      question: payload.question,
+      subject: payload.subject || "",
+      marks: String(payload.marks || "5"),
+      answer: data.answer,
+      savedAt: Date.now()
+    });
+    document.getElementById("status").textContent = "Explanation ready. Your answer is saved in this browser.";
+    document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      showError("This is taking longer than expected. Check your connection and try again.");
+    } else if (error instanceof TypeError) {
+      showError("Could not reach the explanation service. Check that the Cloudflare Worker is deployed and connected.");
+    } else {
+      showError(error.message || "Something went wrong. Please try again.");
+    }
+  } finally {
+    clearTimeout(timeout);
+    setBusy(false);
+  }
 }
 
-function copyText(id) {
-
-  const text = document.getElementById(id).innerText;
-
-  navigator.clipboard.writeText(text)
-    .then(() => alert("Copied successfully!"))
-    .catch(() => alert("Copy not supported. Please select the text."));
-}
-
-function saveHistory(question) {
-
-  let history = JSON.parse(
-    localStorage.getItem("jt_history") || "[]"
-  );
-
-  history = history.filter(item => item !== question);
-  history.unshift(question);
-  history = history.slice(0, 10);
-
-  localStorage.setItem("jt_history", JSON.stringify(history));
-
-  displayHistory();
+function retryLastRequest() {
+  if (lastRequest) explainQuestion(lastRequest);
 }
 
 function displayHistory() {
-
-  const history = JSON.parse(
-    localStorage.getItem("jt_history") || "[]"
-  );
-
+  const history = readHistory();
   const list = document.getElementById("historyList");
-
+  list.replaceChildren();
   if (!history.length) {
-    list.innerHTML = '<p class="status">No previous questions.</p>';
+    const empty = document.createElement("p");
+    empty.className = "status";
+    empty.textContent = "Your question history will appear here.";
+    list.appendChild(empty);
     return;
   }
-
-  list.innerHTML = "";
-
-  history.forEach(item => {
-
-    const div = document.createElement("div");
-
-    div.className = "history-item";
-    div.textContent = "📘 " + item;
-
-    div.onclick = () => {
-      document.getElementById("question").value = item;
-      explainQuestion();
-    };
-
-    list.appendChild(div);
-
+  history.forEach(entry => {
+    const question = typeof entry === "string" ? entry : entry.question;
+    if (!question) return;
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "history-item";
+    row.textContent = "📘 " + question;
+    row.addEventListener("click", () => {
+      document.getElementById("question").value = question;
+      if (typeof entry === "string" || !entry.answer) {
+        document.getElementById("subject").value = "General";
+        explainQuestion();
+        return;
+      }
+      document.getElementById("subject").value = entry.subject || "General";
+      document.getElementById("marks").value = entry.marks || "5";
+      renderAnswer(entry.answer);
+      document.getElementById("status").textContent = "Opened a saved answer from this browser.";
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    list.appendChild(row);
   });
 }
 
 function clearHistory() {
-
   if (confirm("Clear all previous questions?")) {
     localStorage.removeItem("jt_history");
     displayHistory();
   }
 }
+
+function speak(id, language) {
+  if (!("speechSynthesis" in window)) {
+    showError("Speech playback is not supported in this browser.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(document.getElementById(id).innerText);
+  speech.lang = language;
+  speech.rate = speechRate;
+  speechSynthesis.speak(speech);
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Copied successfully!"))
+      .catch(() => alert("Copy not supported. Please select the text."));
+    return;
+  }
+  alert("Copy is unavailable in this browser. Please select the text.");
+}
+
+document.getElementById("speechSpeed").addEventListener("input", event => {
+  speechRate = Number(event.target.value);
+  document.getElementById("speechSpeedValue").textContent = speechRate.toFixed(1) + "×";
+});
 
 displayHistory();
 
