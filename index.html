@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JESUSTYSON - Easy Question Explainer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263149;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: #67d5ff;
+}
+
+.logo span {
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 15px 30px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin-bottom: 14px;
+}
+
+.hero h1 span {
+  color: #63d5ff;
+}
+
+.hero p {
+  color: #aab6ca;
+  line-height: 1.7;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.panel {
+  background: #111a2c;
+  border: 1px solid #293750;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: #dceaff;
+  font-weight: bold;
+}
+
+textarea, select {
+  width: 100%;
+  background: #080f20;
+  color: white;
+  border: 1px solid #354661;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 15px;
+  outline: none;
+}
+
+textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+textarea:focus, select:focus {
+  border-color: #60d2ff;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.main-btn {
+  width: 100%;
+  margin-top: 20px;
+  background: linear-gradient(90deg,#1689ff,#51d5ff);
+  color: #07111e;
+}
+
+.main-btn:hover {
+  opacity: .85;
+}
+
+.result {
+  display: none;
+  margin-top: 25px;
+}
+
+.result h2 {
+  margin-bottom: 18px;
+  color: #64d6ff;
+}
+
+.answer-card {
+  background: #0a1324;
+  border: 1px solid #293750;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  line-height: 1.8;
+}
+
+.answer-card h3 {
+  color: #6bd6ff;
+  margin-bottom: 12px;
+}
+
+.answer-card p {
+  white-space: pre-line;
+  color: #e0e8f5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.actions button {
+  background: #23334c;
+  color: white;
+  font-size: 13px;
+}
+
+.history {
+  margin-top: 25px;
+}
+
+.history-item {
+  background: #17243a;
+  padding: 13px;
+  margin-top: 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #d7e7ff;
+}
+
+.history-item:hover {
+  background: #263b59;
+}
+
+.status {
+  color: #9fb1ca;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #8190a8;
+}
+
+@media(max-width:600px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  header {
+    padding: 18px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">JESUSTYSON <span>AI</span></div>
+  <div>📚 Study Assistant</div>
+</header>
+
+<section class="hero">
+  <h1>Understand Any <span>Question</span></h1>
+  <p>
+    Don't just memorize. Understand easily!<br>
+    Tamil + Tanglish + English Exam Answers
+  </p>
+</section>
+
+<main class="container">
+
+  <section class="panel">
+
+    <label>Your Question</label>
+
+    <textarea id="question"
+      placeholder="Example: What is Marketing?"></textarea>
+
+    <div class="options">
+
+      <div>
+        <label>Subject</label>
+        <select id="subject">
+          <option>General</option>
+          <option>Marketing</option>
+          <option>Accounting</option>
+          <option>Banking</option>
+          <option>Income Tax</option>
+          <option>Computer Science</option>
+          <option>Business Studies</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Answer Length</label>
+        <select id="marks">
+          <option value="2">2 Marks</option>
+          <option value="5">5 Marks</option>
+          <option value="10">10 Marks</option>
+          <option value="12">12 Marks</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="main-btn" onclick="explainQuestion()">
+      ✨ Explain My Question
+    </button>
+
+    <p class="status" id="status">
+      Frontend Demo Mode
+    </p>
+
+  </section>
+
+  <section class="result" id="result">
+
+    <h2>📖 Your Explanation</h2>
+
+    <div class="answer-card">
+      <h3>🇮🇳 Easy Tamil Explanation</h3>
+      <p id="tamil"></p>
+      <div class="actions">
+        <button onclick="speak('tamil','ta-IN')">🔊 Listen Tamil</button>
+        <button onclick="copyText('tamil')">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="answer-card">
+      <h3>💬 Easy Tanglish Explanation</h3>
+      <p id="tanglish"></p>
+      <div class="actions">
+        <button onclick="speak('tanglish','en-IN')">🔊 Listen</button>
+        <button onclick="copyText('tanglish')">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="answer-card">
+      <h3>📝 English Exam Answer</h3>
+      <p id="english"></p>
+      <div class="actions">
+        <button onclick="speak('english','en-US')">🔊 Listen</button>
+        <button onclick="copyText('english')">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="answer-card">
+      <h3>💡 Real Life Example</h3>
+      <p id="example"></p>
+    </div>
+
+    <div class="answer-card">
+      <h3>⭐ Important Keywords</h3>
+      <p id="keywords"></p>
+    </div>
+
+  </section>
+
+  <section class="panel history">
+    <h3>🕘 Previous Questions</h3>
+    <div id="historyList">
+      <p class="status">Your question history will appear here.</p>
+    </div>
+    <button class="actions" onclick="clearHistory()">
+      Clear History
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <p>JESUSTYSON AI © 2026</p>
+  <p>Learn Smart. Understand Better.</p>
+</footer>
+
+<script>
+
+const demoAnswers = {
+  marketing: {
+    tamil: `Marketing என்றால் ஒரு பொருள் அல்லது சேவையை மக்களிடம் அறிமுகப்படுத்தி, அதை வாங்குவதற்கு ஆர்வத்தை உருவாக்குவது.
+
+எளிமையாக சொன்னால், ஒரு Business-ஐ மக்களிடம் Promote செய்வதுதான் Marketing.
+
+இதில் விளம்பரம், விற்பனை, வாடிக்கையாளர் தேவைகளைப் புரிந்துகொள்வது போன்றவை அடங்கும்.`,
+    tanglish: `Marketing na oru product illa service-ah makkal kitta introduce panni, atha vaanga interest create panrathu.
+
+Simple-ah sonna, oru business-ah customers kitta promote panrathuthaan Marketing.
+
+Advertisement podrathu, offers kodukkurathu, customer needs-ah understand panrathu ellame marketing-la varum.`,
+    english: `Marketing is the process of identifying customer needs and wants and promoting goods and services to satisfy those needs.
+
+It includes activities such as advertising, selling, pricing and distribution.
+
+The main objective of marketing is to satisfy customers and achieve business goals.`,
+    example: `Oru hotel pudhu Chicken Burger introduce pannuthu. Instagram advertisement, special offers and posters moolama customers-ah attract pannuthu. Ithu Marketing-ku oru example.`,
+    keywords: `Customer Needs, Promotion, Advertising, Selling, Customer Satisfaction, Goods and Services`
+  }
+};
+
+function explainQuestion() {
+
+  const question = document.getElementById("question").value.trim();
+  const marks = document.getElementById("marks").value;
+
+  if (!question) {
+    alert("Please enter your question!");
+    return;
+  }
+
+  const key = question.toLowerCase();
+
+  let answer = null;
+
+  if (
+    key.includes("what is marketing") ||
+    key.includes("define marketing") ||
+    key.includes("marketing meaning")
+  ) {
+    answer = demoAnswers.marketing;
+  }
+
+  if (!answer) {
+    document.getElementById("status").innerText =
+      "This question needs an AI connection. Currently only the Marketing demo is available.";
+    document.getElementById("result").style.display = "none";
+    return;
+  }
+
+  let english = answer.english;
+
+  if (marks === "2") {
+    english = "Marketing is the process of identifying customer needs and promoting goods and services to satisfy those needs.";
+  }
+
+  document.getElementById("tamil").innerText = answer.tamil;
+  document.getElementById("tanglish").innerText = answer.tanglish;
+  document.getElementById("english").innerText = english;
+  document.getElementById("example").innerText = answer.example;
+  document.getElementById("keywords").innerText = answer.keywords;
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("status").innerText =
+    "Demo answer generated successfully!";
+
+  saveHistory(question);
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function speak(id, language) {
+
+  if (!("speechSynthesis" in window)) {
+    alert("Speech is not supported in this browser.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const text = document.getElementById(id).innerText;
+  const speech = new SpeechSynthesisUtterance(text);
+
+  speech.lang = language;
+  speech.rate = 0.85;
+
+  speechSynthesis.speak(speech);
+}
+
+function copyText(id) {
+
+  const text = document.getElementById(id).innerText;
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Copied successfully!"))
+    .catch(() => alert("Copy not supported. Please select the text."));
+}
+
+function saveHistory(question) {
+
+  let history = JSON.parse(
+    localStorage.getItem("jt_history") || "[]"
+  );
+
+  history = history.filter(item => item !== question);
+  history.unshift(question);
+  history = history.slice(0, 10);
+
+  localStorage.setItem("jt_history", JSON.stringify(history));
+
+  displayHistory();
+}
+
+function displayHistory() {
+
+  const history = JSON.parse(
+    localStorage.getItem("jt_history") || "[]"
+  );
+
+  const list = document.getElementById("historyList");
+
+  if (!history.length) {
+    list.innerHTML = '<p class="status">No previous questions.</p>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  history.forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.className = "history-item";
+    div.textContent = "📘 " + item;
+
+    div.onclick = () => {
+      document.getElementById("question").value = item;
+      explainQuestion();
+    };
+
+    list.appendChild(div);
+
+  });
+}
+
+function clearHistory() {
+
+  if (confirm("Clear all previous questions?")) {
+    localStorage.removeItem("jt_history");
+    displayHistory();
+  }
+}
+
+displayHistory();
+
+</script>
+
+</body>
+</html>
