@@ -174,7 +174,7 @@ async function explain(request, env, url, origin) {
         }],
         generationConfig: {
           responseMimeType: "application/json",
-          responseSchema: answerSchema(),
+          responseJsonSchema: answerSchema(),
           temperature: 0.25,
           maxOutputTokens: 8192
         }
@@ -188,7 +188,26 @@ async function explain(request, env, url, origin) {
     return jsonResponse({ error: "The AI service is busy right now. Wait a moment and try again." }, 429, origin);
   }
   if (!providerResponse.ok) {
-    return jsonResponse({ error: "The AI service could not complete this question. Please try again shortly." }, 502, origin);
+    let providerError = {};
+    try {
+      const body = await providerResponse.json();
+      providerError = body && body.error ? body.error : {};
+    } catch (_) {}
+    console.error("Gemini API request failed", JSON.stringify({
+      httpStatus: providerResponse.status,
+      status: providerError.status || "UNKNOWN",
+      message: String(providerError.message || "").slice(0, 400)
+    }));
+    if (providerResponse.status === 401 || providerResponse.status === 403) {
+      return jsonResponse({ error: "Gemini rejected the API key or its access. Check that the key is valid and the Gemini API is enabled for its Google project." }, 502, origin);
+    }
+    if (providerResponse.status === 404) {
+      return jsonResponse({ error: "The configured Gemini model is unavailable to this API key. Check the GEMINI_MODEL setting." }, 502, origin);
+    }
+    if (providerResponse.status === 400) {
+      return jsonResponse({ error: "Gemini rejected the request format (HTTP 400). Deploy the latest Worker code and try again." }, 502, origin);
+    }
+    return jsonResponse({ error: "Gemini could not complete the request (HTTP " + providerResponse.status + "). Please try again shortly." }, 502, origin);
   }
   let providerData;
   try { providerData = await providerResponse.json(); } catch (_) {
