@@ -23,9 +23,12 @@ function jsonResponse(body, status, origin) {
 
 function allowedOrigin(request, url, env) {
   const requestOrigin = request.headers.get("Origin");
-  const expectedOrigin = env.ALLOWED_ORIGIN || url.origin;
-  if (requestOrigin && requestOrigin !== expectedOrigin) return null;
-  return requestOrigin ? expectedOrigin : "";
+  const configuredOrigins = String(env.ALLOWED_ORIGIN || "https://obito-33.github.io")
+    .split(",")
+    .map(value => value.trim())
+    .filter(Boolean);
+  if (requestOrigin && requestOrigin !== url.origin && !configuredOrigins.includes(requestOrigin)) return null;
+  return requestOrigin || "";
 }
 
 function buildPrompt(question, subject, marks) {
