@@ -138,6 +138,9 @@ async function explain(request, env, url, origin) {
   try { body = JSON.parse(raw); } catch (_) {
     return jsonResponse({ error: "The request was not valid JSON." }, 400, origin);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return jsonResponse({ error: "Send a JSON object containing your question." }, 400, origin);
+  }
   const question = typeof body.question === "string" ? body.question.trim() : "";
   if (!question) return jsonResponse({ error: "Enter a question first." }, 400, origin);
   if (question.length > MAX_QUESTION_LENGTH) {
